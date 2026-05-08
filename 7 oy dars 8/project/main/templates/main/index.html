@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<div class="d-flex justify-content-between mt-5">
+    <div class="list-group col-3">
+        {% for field in fields %}
+        <a href="{% url 'job_by_field' field.id%}" class="list-group-item list-group-item-action">{{field.name}}</a>
+        {% endfor %}
+    </div>
+
+    <div class="col-8 d-flex flex-column"> 
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">  
+            {% for job in page.object_list %}
+            <div class="col">
+                <div class="card h-100">
+                    <div style="position: relative;">
+                        {% if job.image %}
+                        <img src="{{ job.image.url}}" class="card-img-top">
+                        {% else %} 
+                        <img src="https://www.freeiconspng.com/thumbs/no-image-icon/no-image-icon-6.png" class="card-img-top">
+                        {% endif %}
+
+                        <a href="{% url 'add_liked_jobs' job.id %}"
+                           style="
+                               position: absolute;
+                               top: 10px;
+                               left: 10px;
+                               width: 36px;
+                               height: 36px;
+                               background: rgba(255,255,255,0.85);
+                               border-radius: 50%;
+                               display: flex;
+                               align-items: center;
+                               justify-content: center;
+                               text-decoration: none;
+                               backdrop-filter: blur(4px);
+                           ">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="18" height="18" viewBox="0 0 24 24"
+                                 fill="{% if job.id in liked_jobs_ids %}#e53935{% else %}none{% endif %}"
+                                 stroke="{% if job.id in liked_jobs_ids %}#e53935{% else %}#555{% endif %}"
+                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="{% url 'detail' job.pk %}">{{job.name}}</a>
+                        </h5>
+                        <p class="card-text">{{job.description|truncatewords:10}}</p>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">{{job.created}}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div> 
+
+        
+        <div class="mt-5">
+            {% include 'main/components/_paginator.html' %}
+        </div>
+
+    </div>  
+</div>
+
+{% endblock main %} 

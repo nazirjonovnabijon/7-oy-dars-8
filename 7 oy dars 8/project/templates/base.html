@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    {% include 'components/_style.html' %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            {% include 'layout/_navbar.html' %}
+        </header>
+        <main>
+
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{message.tags}}{% endif %}">
+                    {{message}}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% block main %}
+            {% endblock main %}
+
+        </main>
+        <footer>
+            {% include 'layout/_footer.html' %}
+        </footer>
+
+
+    </div>
+
+    {% include 'components/_script.html' %}
+
+</body>
+
+</html>
